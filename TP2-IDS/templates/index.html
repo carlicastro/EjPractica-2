@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block extra_nav_items %}
+    <li><a class="item" href='#importante'>INFO ADICIONAL</a></li>
+    <li><a class="item" href="#recorrido">RECORRIDO</a></li>
+    <li><a class="item" href="#la_carrera">LA CARRERA</a></li>
+{%endblock%}
+
+{% block content %}
+        
+    <!--Banner-->
+
+    <div class="banner">
+        <img src = "{{ url_for('static', filename='images/MTB_Tandil_banner.jpg') }}">
+        <div class="banner_texto">
+            <h1>{{info_evento.nombre}}</h1>
+            <p> Toda la informacion que vas a necesitar en un solo lugar </p>
+        </div>
+    </div>
+
+    <!--Info evento texto-->
+
+    <div class="evento_ciclismo" id="la_carrera">
+        <h2>GRAN EVENTO DE CICLISMO EN TANDIL</h2>
+        <p>
+            El <strong>Gran Evento de Ciclismo en Tandil</strong> se llevará a cabo el 
+            <strong>{{info_evento.fecha}}</strong>, a partir de las <strong>{{info_evento.horario}}</strong>, 
+            en la ciudad de <strong>{{info_evento.lugar}}</strong>.
+        </p>
+        <p>
+            Organizado por {{info_evento.organizador}}, esta competencia está pensada para reunir a ciclistas 
+            de distintos niveles en un entorno único, rodeado de las sierras y paisajes 
+            característicos de la región.
+        </p>
+        <h2>MODALIDADES</h2>
+        <p><strong>-Recorrido {{info_evento.modalidad.1.nombre}} ({{info_evento.modalidad.1.distancia}}):</strong> ideal para quienes desean disfrutar de la experiencia en un trayecto más accesible.</p>
+        <p><strong>-Recorrido {{info_evento.modalidad.2.nombre}} ({{info_evento.modalidad.2.distancia}}):</strong> pensado para ciclistas que buscan poner a prueba su resistencia en un circuito exigente.</p>
+        <p>
+            Será una jornada de deporte, naturaleza y camaradería, donde cada participante podrá 
+            vivir la pasión del ciclismo en un marco inigualable.
+        </p>
+    </div>
+
+    <!--Rectangulo promocionales-->
+
+    <div class="rectangulos_promocionales">
+        <div class="rectangulo">
+            <img src = "{{ url_for('static', filename='images/rectangulo_1.jpg') }}">
+            <div class="rectangulo_texto">
+                <h4>Aventurante en Tandil</h4>
+            </div>
+        </div>
+        <div class="rectangulo">
+            <img src = "{{ url_for('static', filename='images/rectangulo_2.jpg') }}">
+            <div class="rectangulo_texto">
+                <h4>Disfruta las vistas</h4>
+            </div>
+        </div>
+    </div>
+
+    <!--Mapass-->
+    <div class="mapa" id="recorrido">
+        <iframe src="https://map.proxi.co/r/T6Jarw_UD3re5-jUyiwD?0=d&1=e&2=f&3=a&4=u&5=l&6=t&7=_&8=t&9=i&10=t&11=l&12=e&13=%3D&14=M&15=y&16=%25&17=2&18=0&19=P&20=r&21=o&22=x&23=i&24=%25&25=2&26=0&27=M&28=a&29=p&30=%26&31=d&32=e&33=f&34=a&35=u&36=l&37=t&38=_&39=c&40=a&41=t&42=e&43=g&44=o&45=r&46=i&47=e&48=s&49=%3D&50=%25&51=5&52=B&53=%25&54=0&55=A&56=%25&57=2&58=0&59=%25&60=2&61=0&62=%25&63=2&64=0&65=%25&66=2&67=0&68=%25&69=7&70=B&71=%25&72=0&73=A&74=%25&75=2&76=0&77=%25&78=2&79=0&80=%25&81=2&82=0&83=%25&84=2&85=0&86=%25&87=2&88=0&89=%25&90=2&91=0&92=%25&93=2&94=0&95=%25&96=2&97=0&98=%25&99=2&100=2&101=n&102=a&103=m&104=e&105=%25&106=2&107=2&108=%25&109=3&110=A&111=%25&112=2&113=0&114=%25&115=2&116=2&117=F&118=i&119=r&120=s&121=t&122=%25&123=2&124=0&125=C&126=a&127=t&128=e&129=g&130=o&131=r&132=y&133=%25&134=2&135=2&136=%25&137=2&138=C&139=%25&140=0&141=A&142=%25&143=2&144=0&145=%25&146=2&147=0&148=%25&149=2&150=0&151=%25&152=2&153=0&154=%25&155=2&156=0&157=%25&158=2&159=0&160=%25&161=2&162=0&163=%25&164=2&165=0&166=%25&167=2&168=2&169=d&170=e&171=s&172=c&173=r&174=i&175=p&176=t&177=i&178=o&179=n&180=%25&181=2&182=2&183=%25&184=3&185=A&186=%25&187=2&188=0&189=%25&190=2&191=2&192=%25&193=2&194=0&195=%25&196=2&197=2&198=%25&199=2&200=C&201=%25&202=0&203=A&204=%25&205=2&206=0&207=%25&208=2&209=0&210=%25&211=2&212=0&213=%25&214=2&215=0&216=%25&217=2&218=0&219=%25&220=2&221=0&222=%25&223=2&224=0&225=%25&226=2&227=0&228=%25&229=2&230=2&231=i&232=c&233=o&234=n&235=%25&236=2&237=2&238=%25&239=3&240=A&241=%25&242=2&243=0&244=%25&245=2&246=2&247=h&248=t&249=t&250=p&251=s&252=%25&253=3&254=A&255=%25&256=2&257=F&258=%25&259=2&260=F&261=i&262=m&263=g&264=.&265=i&266=c&267=o&268=n&269=s&270=8&271=.&272=c&273=o&274=m&275=%25&276=2&277=F&278=s&279=t&280=i&281=c&282=k&283=e&284=r&285=s&286=%25&287=2&288=F&289=m&290=a&291=r&292=k&293=e&294=r&295=.&296=p&297=n&298=g&299=%25&300=2&301=2&302=%25&303=0&304=A&305=%25&306=2&307=0&308=%25&309=2&310=0&311=%25&312=2&313=0&314=%25&315=2&316=0&317=%25&318=7&319=D&320=%25&321=0&322=A&323=%25&324=5&325=D&lat=-37.33642391240757&lng=-59.148173209547785&zoom=12.158000000000001" allow="geolocation; clipboard-write" width="60%" height="625px" style="border-width: 0px;" allowfullscreen></iframe>
+        <div class="credito"> powered by <a href="https://www.proxi.co/?utm_source=poweredbyproxi" style="color:#000000" target="_blank">Proxi</a> </div>
+    </div>
+
+    <!--Info extra-->
+
+    <div class="info_adicional" id="importante">
+        <div class="texto_info_adicional">
+            <h2>Kit de carrera</h2>
+            <ul>
+                <li><strong>Número de corredor</strong> (con sujeción).</li>
+                <li><strong>Remera oficial</strong> (talles disponibles).</li>
+                <li><strong>Medalla</strong> para quienes completen la distancia.</li>
+                <li><strong>Hidratación básica</strong> en puntos y al finalizar.</li>
+                <li><strong>Folleto</strong> con mapa del recorrido y reglamento.</li>
+            </ul>
+            <p><a href="{{ url_for('static', filename='pdf/reglamento.pdf') }}" target="_blank">Reglamento</a></p>
+            <p><a href="{{ url_for('static', filename='pdf/deslinde.pdf') }}" download>Descargar Deslinde de Responsabilidad (PDF)</a></p>
+            <p><a class="boton_inscripcion" href="{{ url_for('registration')}}">Me quiero inscribir</a></p>
+        </div>
+    </div>
+
+    <!--Sponsors-->
+
+    <div class="sponsors">
+        <h2>Nos acompañan:</h2>
+        <div class="logos_sponsors">
+            <img class='gatorade' src = "{{ url_for('static', filename='images/gatorade-logo.png') }}">
+            <img src = "{{ url_for('static', filename='images/villavicencio-logo.png') }}">
+            <img src = "{{ url_for('static', filename='images/epic-bike-logo.png') }}">
+            <img class='granix'src = "{{ url_for('static', filename='images/granix-logo.png') }}">
+        </div>
+    </div>
+{% endblock %}

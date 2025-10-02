@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Tandil MTB{% endblock%}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Playfair+Display&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!--navbar-->
+
+    <div id="inicio">
+        <nav class="navbar">
+        <ul>
+            <li class="logo"><a class="ima" href="{{ url_for('main')}}"><img src = "{{ url_for('static', filename='images/rally-mtb-logo.png') }}"></a></li>
+            <li><a class="item" href="#contacto">CONTACTO</a></li>
+            {%block extra_nav_items%}{%endblock%}
+            <li><a class="item" href="#inicio">INICIO</a></li>
+        </ul>
+        </nav> 
+    </div>   
+   
+    <!-- Contenido dinámico -->
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer class="footer" id="contacto">          
+        <div class="footer-contact">
+            <h3>Contacto</h3>
+            <div class="icon-row">
+                <a href="https://wa.me" target="_blank">
+                    <img src="{{ url_for('static', filename='images/wpp.png')}}" alt="WhatsApp" class="icon">
+                </a>
+                <a href="mailto:organizacion@example.com" target="_blank">
+                    <img src="{{ url_for('static', filename='images/mail.png')}}" alt="Mail" class="icon">
+                </a>
+                <a href="https://instagram.com" target="_blank">
+                    <img src="{{ url_for('static', filename='images/ig.png')}}" alt="Instagram" class="icon">
+                </a>
+            </div>
+        </div>
+
+        
+        <div class="footer-info">
+            <p>Club Social y Deportivo Unidos por el Deporte</p>
+            <p>© Octubre de 2025 - Todos los derechos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>

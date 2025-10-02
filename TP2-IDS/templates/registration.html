@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Inscripción{% endblock%}
+
+{% block extra_nav_items %}
+    <li><a class="item" href='#formulario'>FORMULARIO INSCRIPCIÓN</a></li>
+{%endblock%}
+
+{% block content %}
+
+<!--Imagenes y banner-->
+
+<div class="banner">
+    <img src = "{{url_for('static', filename='images/MTB_banner_2.jpg')}}">
+    <div class="fotos_promocionales">
+        <img src = "{{url_for('static', filename='images/Rally-6.jpg')}}">
+        <img src = "{{url_for('static', filename='images/Rally-5.jpg')}}">
+        <img src = "{{url_for('static', filename='images/Rally-4.jpg')}}">
+    </div>
+</div>
+
+<!-- container formulario -->
+
+<div class="container_forma" id="formulario">
+    <div class="container">
+        <h2>Formulario de Inscripción</h2>
+
+     <!-- Mensajes flash -->
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <ul style="color: rgba(218, 112, 5, 0.56);">
+            {% for msg in messages %}
+            <li>{{ msg }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" required>
+
+            <label for="Mail">Correo electrónico:</label>
+            <input type="email" id="Mail" name="Mail" required>
+
+            <label for="Dni">DNI:</label>
+            <input type="text" id="Dni" name="Dni" required>
+
+            <div class="modalidad">
+                <label>Modalidad de carrera:</label><br>
+                <input type="radio" id="corta" name="modalidad" value="corta">
+                <label for="corta">Corta</label><br>
+                <input type="radio" id="larga" name="modalidad" value="larga">
+                <label for="larga">Larga</label><br><br>
+            </div>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
