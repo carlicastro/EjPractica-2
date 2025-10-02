@@ -15,14 +15,16 @@ else
 fi
 
 sudo apt install python3.12-venv
-mkdir TP2-IDS
+mkdir -p TP2-IDS
 cd TP2-IDS
 
-mkdir static static/css static/images templates .venv
-touch app.py
+mkdir -p static static/css static/images templates .venv
+touch -c app.py
 
 python3 -m venv .venv
 
 . .venv/bin/activate
 
 pip3 install Flask
+
+pip install Flask-Mail
